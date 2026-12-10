@@ -3,75 +3,325 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>我的导航</title>
+  <meta name="theme-color" content="#07111f">
+  <title>起点 · 私密导航</title>
   <style>
+    :root {
+      --bg: #07111f; --surface: rgba(18, 31, 49, .82); --surface-strong: #111f31;
+      --line: rgba(255,255,255,.09); --text: #f5f7fb; --muted: #97a4b7;
+      --brand: #6da7ff; --cyan: #58d6c7; --danger: #ff7186;
+      --shadow: 0 18px 50px rgba(0,0,0,.28);
+    }
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: #202124;
-      background: linear-gradient(135deg, #edf4ff, #f8faff);
+      margin: 0; min-height: 100vh; color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(78,136,255,.16), transparent 28%),
+        radial-gradient(circle at 85% 80%, rgba(88,214,199,.09), transparent 26%), var(--bg);
     }
-    header {
-      height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 32px;
-      background: #fff;
-      border-bottom: 1px solid #e8eaed;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; }
-    .brand-icon {
-      width: 34px; height: 34px; display: grid; place-items: center;
-      color: #fff; background: #4285f4; border-radius: 10px;
-    }
-    .avatar { width: 36px; height: 36px; border-radius: 50%; background: #dfe9f8; }
-    main { max-width: 900px; margin: 0 auto; padding: 72px 24px; }
-    h1 { margin: 0 0 28px; text-align: center; font-size: 30px; }
-    .search {
-      display: flex; max-width: 680px; height: 52px; margin: 0 auto 48px;
-      background: #fff; border: 1px solid #dfe1e5; border-radius: 26px;
-      box-shadow: 0 2px 8px rgba(60, 64, 67, 0.12); overflow: hidden;
-    }
-    .search input { flex: 1; border: 0; outline: 0; padding: 0 20px; font-size: 16px; }
-    .search button { width: 52px; border: 0; color: #4285f4; background: transparent; cursor: pointer; font-size: 20px; }
-    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    .card {
-      display: flex; flex-direction: column; align-items: center; gap: 12px;
-      padding: 22px 10px; color: #202124; text-decoration: none;
-      background: #fff; border: 1px solid #edf0f3; border-radius: 16px; transition: 0.2s;
-    }
-    .card:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(60, 64, 67, 0.12); }
-    .card-icon {
-      width: 48px; height: 48px; display: grid; place-items: center;
-      font-size: 24px; background: #f1f3f4; border-radius: 14px;
-    }
-    @media (max-width: 640px) {
-      header { padding: 0 16px; }
-      main { padding-top: 48px; }
-      .grid { grid-template-columns: repeat(2, 1fr); }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .shell { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    header { height: 76px; display: flex; align-items: center; border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 760; letter-spacing: .2px; }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; background: linear-gradient(135deg, #74aaff, #62dbc8); color: #07111f; box-shadow: 0 8px 24px rgba(109,167,255,.24); }
+    .nav-actions { display: flex; gap: 8px; }
+    .icon-btn { width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--muted); }
+    .icon-btn:hover { color: var(--text); border-color: rgba(109,167,255,.45); }
+    main { padding: 54px 0 36px; }
+    .hero { text-align: center; }
+    .eyebrow { color: var(--cyan); font-size: 12px; font-weight: 800; letter-spacing: 2.4px; text-transform: uppercase; }
+    h1 { margin: 12px 0 25px; font-size: clamp(30px, 5vw, 46px); letter-spacing: -1.8px; }
+    .search-wrap { max-width: 720px; margin: 0 auto 20px; }
+    .search-box { height: 58px; display: flex; align-items: center; background: rgba(255,255,255,.94); border-radius: 18px; padding: 7px; box-shadow: var(--shadow); }
+    .engine-select { height: 44px; min-width: 86px; border: 0; border-right: 1px solid #dde3ec; background: transparent; color: #4b5a6d; outline: none; padding: 0 8px; }
+    .search-box input { flex: 1; min-width: 0; height: 44px; border: 0; outline: none; background: transparent; color: #172033; padding: 0 14px; font-size: 15px; }
+    .search-submit { height: 44px; width: 44px; border: 0; border-radius: 13px; background: #4d91f5; color: white; font-size: 18px; }
+    .quick-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+    .quick { border: 1px solid var(--line); background: var(--surface); color: var(--muted); border-radius: 999px; padding: 8px 12px; text-decoration: none; font-size: 13px; }
+    .quick:hover { color: var(--text); border-color: rgba(109,167,255,.4); }
+
+    .section { margin-top: 42px; }
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .section-title { display: flex; align-items: center; gap: 9px; margin: 0; font-size: 15px; }
+    .section-title::before { content: ""; width: 3px; height: 16px; border-radius: 2px; background: var(--brand); }
+    .text-btn { border: 0; background: transparent; color: var(--brand); font-size: 13px; }
+    .bookmarks { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .bookmark { position: relative; min-height: 112px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--text); text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; transition: .18s ease; }
+    .bookmark:hover { transform: translateY(-3px); border-color: rgba(109,167,255,.38); box-shadow: 0 12px 28px rgba(0,0,0,.18); }
+    .bookmark-icon { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: linear-gradient(145deg, rgba(109,167,255,.18), rgba(88,214,199,.12)); color: #bcd4ff; font-size: 18px; font-weight: 800; overflow: hidden; }
+    .bookmark-icon img { width: 100%; height: 100%; object-fit: cover; }
+    .bookmark-name { max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+    .delete-site { position: absolute; top: 7px; right: 7px; width: 24px; height: 24px; border: 0; border-radius: 8px; background: rgba(0,0,0,.25); color: var(--muted); opacity: 0; }
+    .bookmark:hover .delete-site { opacity: 1; }
+
+    .dashboard { display: grid; grid-template-columns: 1.55fr 1fr; gap: 12px; }
+    .panel { min-height: 190px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .panel-title { margin: 0; font-size: 14px; }
+    .badge { font-size: 10px; color: var(--cyan); border: 1px solid rgba(88,214,199,.2); background: rgba(88,214,199,.07); border-radius: 999px; padding: 5px 8px; }
+    .feed-list { display: grid; gap: 8px; }
+    .feed-item { display: flex; gap: 11px; align-items: flex-start; padding: 9px 10px; border-radius: 11px; background: rgba(255,255,255,.035); color: inherit; text-decoration: none; }
+    .feed-item:hover { background: rgba(255,255,255,.07); }
+    .feed-dot { flex: 0 0 auto; width: 7px; height: 7px; margin-top: 6px; border-radius: 50%; background: var(--cyan); }
+    .feed-copy { min-width: 0; }
+    .feed-copy strong { display: block; max-width: 540px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+    .feed-copy small { color: var(--muted); font-size: 11px; }
+
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .service { display: flex; flex-direction: column; min-height: 135px; justify-content: space-between; color: inherit; text-decoration: none; border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: rgba(255,255,255,.025); }
+    .service:hover { border-color: rgba(109,167,255,.35); background: rgba(255,255,255,.045); }
+    .service-icon { font-size: 20px; }
+    .service strong { display: block; font-size: 13px; }
+    .service small { color: var(--muted); font-size: 11px; }
+
+    .sponsored { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 74px; border: 1px solid rgba(244,195,86,.16); background: linear-gradient(90deg, rgba(244,195,86,.07), rgba(255,255,255,.02)); border-radius: 16px; padding: 14px 16px; }
+    .ad-copy { display: flex; align-items: center; gap: 12px; }
+    .ad-label { color: #dcb967; border: 1px solid rgba(220,185,103,.22); border-radius: 7px; padding: 5px 7px; font-size: 10px; }
+    .ad-copy strong { display: block; font-size: 13px; }
+    .ad-copy small { color: var(--muted); }
+    .ad-link { color: var(--text); text-decoration: none; border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; font-size: 12px; }
+
+    dialog { width: min(480px, calc(100% - 32px)); border: 1px solid var(--line); border-radius: 18px; background: #142238; color: var(--text); box-shadow: var(--shadow); }
+    dialog::backdrop { background: rgba(3,8,15,.72); backdrop-filter: blur(5px); }
+    .dialog-head { display: flex; justify-content: space-between; align-items: center; }
+    .dialog-head h2 { margin: 0; font-size: 18px; }
+    .close-btn { width: 32px; height: 32px; border: 0; border-radius: 9px; background: rgba(255,255,255,.07); color: var(--muted); }
+    .field { margin-top: 16px; }
+    .field label { display: block; margin-bottom: 8px; color: var(--muted); font-size: 12px; }
+    .field input { width: 100%; height: 46px; border: 1px solid var(--line); border-radius: 11px; background: rgba(255,255,255,.05); color: var(--text); outline: none; padding: 0 12px; }
+    .field input:focus { border-color: rgba(109,167,255,.55); }
+    .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+    .btn { height: 40px; border: 1px solid var(--line); border-radius: 10px; padding: 0 14px; background: transparent; color: var(--text); }
+    .btn-primary { border: 0; background: #5b98ed; }
+    .status { min-height: 18px; margin-top: 10px; color: var(--muted); font-size: 12px; }
+    footer { padding: 25px 0 35px; color: var(--muted); text-align: center; font-size: 12px; }
+
+    @media (max-width: 900px) { .bookmarks { grid-template-columns: repeat(4, 1fr); } .dashboard { grid-template-columns: 1fr; } }
+    @media (max-width: 620px) {
+      .shell { width: min(100% - 24px, 1180px); } header { height: 66px; } main { padding-top: 38px; }
+      .bookmarks { grid-template-columns: repeat(2, 1fr); } .engine-select { min-width: 74px; }
+      .service-grid { grid-template-columns: 1fr; } .service { min-height: 94px; }
+      .sponsored { align-items: flex-start; } .ad-link { flex: 0 0 auto; }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand"><div class="brand-icon">网</div>我的导航</div>
-    <div class="avatar"></div>
-  </header>
-  <main>
-    <h1>从这里开始探索</h1>
-    <form class="search" action="https://www.baidu.com/s">
-      <input name="wd" type="search" placeholder="搜索或输入网址">
-      <button type="submit" aria-label="搜索">⌕</button>
-    </form>
-    <div class="grid">
-      <a class="card" href="https://www.google.com"><div class="card-icon">G</div><span>Google</span></a>
-      <a class="card" href="https://github.com"><div class="card-icon">⌘</div><span>GitHub</span></a>
-      <a class="card" href="https://www.bilibili.com"><div class="card-icon">▶</div><span>Bilibili</span></a>
-      <a class="card" href="https://www.zhihu.com"><div class="card-icon">知</div><span>知乎</span></a>
+    <div class="shell nav">
+      <div class="brand"><div class="brand-mark">起</div><span>起点导航</span></div>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeBtn" title="切换主题" aria-label="切换主题">◐</button>
+        <button class="icon-btn" id="addSiteBtn" title="添加网站" aria-label="添加网站">＋</button>
+      </div>
     </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow">Personal Portal</div>
+      <h1>从这里开始探索</h1>
+      <form class="search-wrap" id="searchForm">
+        <div class="search-box">
+          <select class="engine-select" id="engine" aria-label="搜索引擎">
+            <option value="baidu">百度</option>
+            <option value="google">Google</option>
+            <option value="bing">必应</option>
+            <option value="duckduckgo">DuckDuckGo</option>
+          </select>
+          <input id="searchInput" type="search" autocomplete="off" placeholder="搜索内容或输入网址" aria-label="搜索内容或网址">
+          <button class="search-submit" type="submit" aria-label="搜索">⌕</button>
+        </div>
+      </form>
+      <div class="quick-links">
+        <a class="quick" href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="quick" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">ChatGPT</a>
+        <a class="quick" href="https://news.google.com" target="_blank" rel="noopener noreferrer">新闻</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2 class="section-title">常用网站</h2><button class="text-btn" id="editSitesBtn">管理收藏</button></div>
+      <div class="bookmarks" id="bookmarks"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2 class="section-title">探索与阅读</h2></div>
+      <div class="dashboard">
+        <div class="panel">
+          <div class="panel-head"><h3 class="panel-title">最新订阅</h3><button class="text-btn" id="addFeedBtn">＋ 添加 RSS</button></div>
+          <div class="feed-list" id="feedList"><div class="status">正在加载订阅…</div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3 class="panel-title">隐私与交流</h3><span class="badge">独立空间</span></div>
+          <div class="service-grid">
+            <a class="service" href="https://start.duckduckgo.com" target="_blank" rel="noopener noreferrer">
+              <span class="service-icon">◉</span><div><strong>隐私搜索</strong><small>减少个人资料追踪</small></div>
+            </a>
+            <a class="service" href="https://app.element.io" target="_blank" rel="noopener noreferrer">
+              <span class="service-icon">#</span><div><strong>Element 聊天</strong><small>打开 Matrix 客户端</small></div>
+            </a>
+            <a class="service" href="https://www.torproject.org/download/" target="_blank" rel="noopener noreferrer">
+              <span class="service-icon">◎</span><div><strong>Tor 浏览器</strong><small>独立安装与使用</small></div>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="sponsored" id="sponsoredSlot">
+        <div class="ad-copy"><span class="ad-label">推广位</span><div><strong id="adTitle">向合适的受众展示你的项目</strong><small id="adText">清晰标注、可审核、可随时下线</small></div></div>
+        <a class="ad-link" id="adLink" href="#" onclick="return false">了解详情</a>
+      </div>
+    </section>
   </main>
+
+  <dialog id="siteDialog">
+    <div class="dialog-head"><h2>添加收藏网站</h2><button class="close-btn" data-close="siteDialog">×</button></div>
+    <form id="siteForm">
+      <div class="field"><label for="siteName">名称</label><input id="siteName" required maxlength="30" placeholder="例如：GitHub"></div>
+      <div class="field"><label for="siteUrl">网址</label><input id="siteUrl" required type="url" placeholder="https://example.com"></div>
+      <div class="dialog-actions"><button type="button" class="btn" data-close="siteDialog">取消</button><button class="btn btn-primary" type="submit">保存</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="feedDialog">
+    <div class="dialog-head"><h2>添加 RSS订阅</h2><button class="close-btn" data-close="feedDialog">×</button></div>
+    <form id="feedForm">
+      <div class="field"><label for="feedUrl">RSS 地址</label><input id="feedUrl" required type="url" placeholder="https://example.com/feed.xml"></div>
+      <div class="status">静态站点需要第三方读取代理；订阅地址不会公开存储到代码中。</div>
+      <div class="dialog-actions"><button type="button" class="btn" data-close="feedDialog">取消</button><button class="btn btn-primary" type="submit">添加</button></div>
+    </form>
+  </dialog>
+
+  <footer>起点导航 · 本地收藏与偏好保存在此设备上</footer>
+
+  <script>
+    const defaults = [
+      { name: 'Google', url: 'https://www.google.com', icon: 'G' },
+      { name: 'GitHub', url: 'https://github.com', icon: '⌘' },
+      { name: 'Bilibili', url: 'https://www.bilibili.com', icon: '▶' },
+      { name: '知乎', url: 'https://www.zhihu.com', icon: '知' },
+      { name: '邮件', url: 'https://mail.google.com', icon: 'M' }
+    ];
+    const defaultFeeds = [
+      'https://feeds.bbci.co.uk/news/rss.xml',
+      'https://www.ruanyifeng.com/blog/atom.xml'
+    ];
+
+    const $ = (selector) => document.querySelector(selector);
+    const bookmarksEl = $('#bookmarks');
+    let editMode = false;
+
+    function load(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+      catch (_) { return fallback; }
+    }
+    function save(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
+
+    function faviconUrl(url) {
+      try {
+        const domain = new URL(url).origin;
+        return `https://www.google.com/s2/favicons?domain_url=${encodeURIComponent(domain)}&sz=64`;
+      } catch (_) { return ''; }
+    }
+
+    function renderBookmarks() {
+      const bookmarks = load('xuexi.bookmarks', defaults);
+      bookmarksEl.innerHTML = '';
+      bookmarks.forEach((item, index) => {
+        const card = document.createElement('a');
+        card.className = 'bookmark'; card.href = item.url; card.target = '_blank'; card.rel = 'noopener noreferrer';
+        card.innerHTML = `<div class="bookmark-icon"><img src="${faviconUrl(item.url)}" alt=""></div><span class="bookmark-name">${escapeHtml(item.name)}</span><button class="delete-site" type="button" aria-label="删除">×</button>`;
+        const remove = card.querySelector('.delete-site');
+        remove.style.display = editMode ? 'block' : '';
+        remove.addEventListener('click', (event) => {
+          event.prevent.preventDefault(); event.stopPropagation();
+          if (!confirm(`删除“${item.name}”？`)) return;
+          bookmarks.splice(index, 1); save('xuexi.bookmarks', bookmarks); renderBookmarks();
+        });
+        card.addEventListener('click', (event) => { if (editMode) event.preventDefault(); });
+        bookmarksEl.appendChild(card);
+      });
+      if (bookmarks.length < 10) {
+        const add = document.createElement('button'); add.type = 'button'; add.className = 'bookmark';
+        add.innerHTML = '<div class="bookmark-icon">＋</div><span class="bookmark-name">添加网站</span>';
+        add.addEventListener('click', () => $('#siteDialog').showModal()); bookmarksEl.appendChild(add);
+      }
+    }
+
+    function escapeHtml(text) {
+      const node = document.createElement('div'); node.textContent = text; return node.innerHTML;
+    }
+
+    $('#searchForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const query = $('#searchInput').value.trim(); if (!query) return;
+      if (/^https?:\/\//i.test(query)) { window.open(query, '_blank', 'noopener,noreferrer'); return; }
+      if (/^[\w.-]+\.[a-z]{2,}(\/.*)?$/i.test(query)) { window.open('http://' + query, '_blank', 'noopener,noreferrer'); return; }
+      const engines = {
+        baidu: 'https://www.baidu.com/s?wd=', google: 'https://www.google.com/search?q=',
+        bing: 'https://www.bing.com/search?q=', duckduckgo: 'https://duckduckgo.com/?q='
+      };
+      window.open(engines[$('#engine').value] + encodeURIComponent(query), '_blank', 'noopener,noreferrer');
+    });
+
+    $('#addSiteBtn').addEventListener('click', () => $('#siteDialog').showModal());
+    $('#editSitesBtn').addEventListener('click', () => {
+      editMode = !editMode; $('#editSitesBtn').textContent = editMode ? '完成管理' : '管理收藏'; renderBookmarks();
+    });
+    $('#siteForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const name = $('#siteName').value.trim(); const url = $('#siteUrl').value.trim();
+      const bookmarks = load('xuexi.bookmarks', defaults);
+      bookmarks.push({ name, url, icon: name[0] || '网' }); save('xuexi.bookmarks', bookmarks);
+      $('#siteForm').reset(); $('#siteDialog').close(); renderBookmarks();
+    });
+
+    $('#addFeedBtn').addEventListener('click', () => $('#feedDialog').showModal());
+    $('#feedForm').addEventListener('submit', (event) => {
+      event.preventDefault(); const url = $('#feedUrl').value.trim();
+      const feeds = load('xuexi.feeds', defaultFeeds);
+      if (!feeds.includes(url)) { feeds.push(url); save('xuexi.feeds', feeds); }
+      $('#feedForm').reset(); $('#feedDialog').close(); loadFeeds();
+    });
+
+    document.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click', () => $('#' + button.dataset.close).close()));
+
+    async function loadFeeds() {
+      const feedList = $('#feedList'); const feeds = load('xuexi.feeds', defaultFeeds);
+      feedList.innerHTML = '<div class="status">正在加载订阅…</div>';
+      const items = [];
+      await Promise.allSettled(feeds.slice(0, 4).map(async (feedUrl) => {
+        const proxy = 'https://api.rss2json.com/v1/api.json?count=3&rss_url=' + encodeURIComponent(feedUrl);
+        const response = await fetch(proxy);
+        if (!response.ok) throw new Error('feed unavailable');
+        const data = await response.json();
+        if (data.status !== 'ok') throw new Error('feed unavailable');
+        data.items.forEach((item) => items.push({ title: item.title, link: item.link, date: item.pubDate }));
+      }));
+      items.sort((a, b) => new Date(b.date) - new Date(a.date));
+      if (!items.length) {
+        feedList.innerHTML = '<div class="status">暂时无法读取订阅；可打开“添加 RSS”换用可访问的地址。</div>'; return;
+      }
+      feedList.innerHTML = items.slice(0, 5).map((item) => `<a class="feed-item" href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer"><span class="feed-dot"></span><span class="feed-copy"><strong>${escapeHtml(item.title)}</strong><small>${item.date ? escapeHtml(item.date.slice(0, 10)) : '最新内容'}</small></span></a>`).join('');
+    }
+
+    $('#themeBtn').addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      if (document.body.classList.contains('light')) {
+        document.documentElement.style.setProperty('--bg', '#edf3fa');
+        document.documentElement.style.setProperty('--surface', 'rgba(255,255,255,.92)');
+        document.documentElement.style.setProperty('--surface-strong', '#ffffff');
+        document.documentElement.style.setProperty('--line', 'rgba(24,49,83,.10)');
+        document.documentElement.style.setProperty('--text', '#172033');
+        document.documentElement.style.setProperty('--muted', '#68778b');
+      } else {
+        location.reload();
+      }
+    });
+
+    renderBookmarks(); loadFeeds();
+  </script>
 </body>
 </html>
